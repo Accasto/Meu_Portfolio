@@ -55,7 +55,7 @@ export const content = {
     },
     education: {
       title: 'Formação',
-      achievement: 'Conquista',
+      achievement: 'Conquistas',
       achievementTitle: '2º lugar na OBMEP 2024',
       achievementText: 'Olimpíada Brasileira de Matemática das Escolas Públicas.',
       languages: 'Idiomas',
@@ -158,7 +158,7 @@ export const content = {
     },
     education: {
       title: 'Education',
-      achievement: 'Achievement',
+      achievement: 'Achievements',
       achievementTitle: '2nd place at OBMEP 2024',
       achievementText: 'Brazilian Mathematics Olympiad of Public Schools.',
       languages: 'Languages',

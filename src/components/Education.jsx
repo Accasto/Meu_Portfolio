@@ -95,13 +95,7 @@ export default function Education() {
         <Reveal className="mb-6 break-inside-avoid">
           <section className={`${card} border-primary bg-elevated/60`}>
             <Glow colors={['#36765a']} />
-            <div className="flex min-h-10 items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-primary font-bold text-on-primary"
-              >
-                2º
-              </span>
+            <div className="flex min-h-10 items-center">
               <h3 className="text-xl font-semibold tracking-tight">{e.achievement}</h3>
             </div>
             <p className="mt-4 font-semibold">{e.achievementTitle}</p>

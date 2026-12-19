@@ -1,0 +1,2 @@
+Salve aqui a foto do LinkedIn como foto.jpg (ou .png/.webp), de preferência quadrada.
+Para o NexHealth, salve o print como nexhealth.png (ou .jpg/.webp) nesta mesma pasta.

@@ -1,7 +1,7 @@
 import { SiGithub, SiWhatsapp } from '@icons-pack/react-simple-icons'
 import { usePrefs } from '../prefs.jsx'
 import { contact } from '../content.js'
-import { Avatar, wrapWide } from './ui.jsx'
+import { Avatar, Reveal, wrapWide } from './ui.jsx'
 import { LinkedinIcon } from './icons.jsx'
 
 export default function Hero() {
@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section id="top" className="flex min-h-svh items-center pt-24 pb-12">
       <div className={`${wrapWide} grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16`}>
-        <div className="order-2 max-w-3xl lg:order-1">
+        <Reveal className="order-2 max-w-3xl lg:order-1">
           <p className="text-sm font-medium text-link">{h.role}</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Lorenzo Accasto</h1>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{h.desc}</p>
@@ -37,9 +37,9 @@ export default function Hero() {
               <SiWhatsapp size="1.1em" /> WhatsApp
             </a>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="order-1 mx-auto lg:order-2 lg:mx-0 lg:mr-6 xl:mr-16">
+        <Reveal delay={120} className="order-1 mx-auto lg:order-2 lg:mx-0 lg:mr-6 xl:mr-16">
           <div className="relative size-48 sm:size-60 lg:size-80 xl:size-[26rem]">
             <div
               aria-hidden="true"
@@ -51,7 +51,7 @@ export default function Hero() {
             />
             <Avatar priority className="relative size-full rounded-full" />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

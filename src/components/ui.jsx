@@ -8,18 +8,30 @@ let observer
 const callbacks = new WeakMap()
 
 function watch(el, cb) {
+  if (typeof window.IntersectionObserver !== 'function') {
+    cb()
+    return () => {}
+  }
+
   observer ??= new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
-        callbacks.get(entry.target)?.()
+        const callback = callbacks.get(entry.target)
+        callbacks.delete(entry.target)
         observer.unobserve(entry.target)
+        callback?.()
       }
     },
-    { threshold: 0.1 }
+    { threshold: 0.1, rootMargin: '0px 0px -8% 0px' }
   )
   callbacks.set(el, cb)
   observer.observe(el)
+
+  return () => {
+    callbacks.delete(el)
+    observer?.unobserve(el)
+  }
 }
 
 export function Reveal({ children, className = '', delay = 0 }) {
@@ -27,8 +39,7 @@ export function Reveal({ children, className = '', delay = 0 }) {
   const [shown, setShown] = useState(false)
   useEffect(() => {
     const el = ref.current
-    watch(el, () => setShown(true))
-    return () => observer?.unobserve(el)
+    return watch(el, () => setShown(true))
   }, [])
   return (
     <div
@@ -47,10 +58,12 @@ export function Section({ id, title, children }) {
   return (
     <section id={id} className="scroll-mt-16 py-14 md:py-20">
       <div className={wrap}>
-        <header className="mb-10 text-center md:mb-14">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-          <span className="mx-auto mt-4 block h-1 w-14 rounded-full bg-primary" aria-hidden="true" />
-        </header>
+        <Reveal>
+          <header className="mb-10 text-center md:mb-14">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+            <span className="mx-auto mt-4 block h-1 w-14 rounded-full bg-primary" aria-hidden="true" />
+          </header>
+        </Reveal>
         {children}
       </div>
     </section>

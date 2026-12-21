@@ -4,7 +4,7 @@ import Cursor from './components/Cursor.jsx'
 import Splash from './components/Splash.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import { wrapWide } from './components/ui.jsx'
+import { Reveal, wrapWide } from './components/ui.jsx'
 
 const loaders = {
   skills: () => import('./components/Skills.jsx'),
@@ -94,14 +94,16 @@ export default function App() {
           <LazySection key={id} id={id} force={forceBelow} />
         ))}
       </main>
-      <footer className="border-t border-line py-6 text-sm text-muted">
-        <div className={`${wrapWide} flex items-center justify-between gap-4`}>
-          <span>© {new Date().getFullYear()} Lorenzo Accasto</span>
-          <a href="#top" className="py-2 underline underline-offset-4 hover:text-fg">
-            {t.ui.top} ↑
-          </a>
-        </div>
-      </footer>
+      <Reveal>
+        <footer className="border-t border-line py-6 text-sm text-muted">
+          <div className={`${wrapWide} flex items-center justify-between gap-4`}>
+            <span>© {new Date().getFullYear()} Lorenzo Accasto</span>
+            <a href="#top" className="py-2 underline underline-offset-4 hover:text-fg">
+              {t.ui.top} ↑
+            </a>
+          </div>
+        </footer>
+      </Reveal>
     </>
   )
 }
